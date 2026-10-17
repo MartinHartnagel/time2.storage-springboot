@@ -13,6 +13,8 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class BagSystem {
 
+  private static final String POST_BAG_API_KEY = "v+LkUV&9L)$!RM8+u4}AGMT:q&Jv:?bftrF{K2TZxBgM282E";
+
   @Value("${eventBaseUrl}")
   String eventBaseUrl;
 
@@ -20,6 +22,7 @@ public class BagSystem {
     try {
       HttpURLConnection connection =
           (HttpURLConnection) new URI(eventBaseUrl + "bag/").toURL().openConnection();
+      connection.addRequestProperty("Api-Key", POST_BAG_API_KEY);
       connection.setRequestMethod("POST");
       connection.setRequestProperty("Content-Type", "application/json");
       connection.setDoOutput(true);
