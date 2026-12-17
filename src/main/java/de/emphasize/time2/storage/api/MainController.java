@@ -168,7 +168,9 @@ public class MainController {
           } else if (k.startsWith("events_")) {
             String day = k.substring("events_".length());
             overrides.put(k, db.loadEventsOnDay(day));
-          } else {
+          } else if ("layout-changed".equals(k)) {
+            overrides.put("layout", (String) layoutAndChanged.get("layout"));
+          } else if (!"layout".equals(k)) {
             System.err.println("incoming misses " + k);
           }
         } else if ((!"layout-changed".equals(k)
